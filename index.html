@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Chutes & Ladders | سلالم وحلزونيات</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="1200x630wa.png">
+</head>
+<body>
+
+<div class="header">
+  <div class="game-title" id="gameTitle">🎲 Chutes & Ladders</div>
+  <div class="header-controls">
+    <button class="sound-toggle" id="soundToggle" title="Toggle Sound">🔊</button>
+    <button class="btn btn-secondary" id="langToggle" onclick="toggleLanguage()">العربية</button>
+    <button class="btn btn-purple" id="newGameBtn" onclick="showNewGame()" style="display:none;" data-en="New Game" data-ar="لعبة جديدة">New Game</button>
+  </div>
+</div>
+
+<div class="screen start-screen active" id="startScreen">
+  <div class="start-title" id="startTitle">Chutes & Ladders</div>
+  <div class="start-subtitle" id="startSubtitle">The classic board game for kids!</div>
+  <div class="options-group">
+    <h3 id="playersLabel">Number of Players</h3>
+    <div class="player-count-options">
+      <button class="option-btn selected" data-count="1" onclick="selectPlayerCount(1)">1</button>
+      <button class="option-btn" data-count="2" onclick="selectPlayerCount(2)">2</button>
+      <button class="option-btn" data-count="3" onclick="selectPlayerCount(3)">3</button>
+      <button class="option-btn" data-count="4" onclick="selectPlayerCount(4)">4</button>
+    </div>
+  </div>
+  <div class="options-group" id="typeGroup">
+    <h3 id="typeLabel">Game Type</h3>
+    <div class="type-options">
+      <button class="option-btn selected" data-type="vs-computer" onclick="selectGameType('vs-computer')" id="vsCompBtn">🤖 vs Computer</button>
+      <button class="option-btn" data-type="multiplayer" onclick="selectGameType('multiplayer')" id="multiBtn">👫 Multiplayer</button>
+    </div>
+  </div>
+  <button class="start-btn" onclick="startGame()" id="startBtn">🎮 Start Game</button>
+</div>
+
+<div class="screen game-screen" id="gameScreen">
+  <div class="players-bar" id="playersBar"></div>
+  <div class="board-container">
+    <div class="board" id="board"></div>
+  </div>
+  <div class="dice-area">
+    <div class="dice-container">
+      <div class="dice" id="dice" onclick="rollDice()">
+        <div class="dice-dots" id="diceDots"></div>
+      </div>
+    </div>
+    <button class="roll-btn" id="rollBtn" onclick="rollDice()" data-en="🎲 Roll Dice" data-ar="🎲 رمي النرد">🎲 Roll Dice</button>
+  </div>
+  <div class="message-box" id="messageBox" data-en="Click Roll to start!" data-ar="اضغط على الرمي للبدء!">Click Roll to start!</div>
+</div>
+
+<div class="modal-overlay" id="winModal">
+  <div class="modal">
+    <h2 id="winTitle">🎉 Congratulations!</h2>
+    <p id="winMessage">Player wins!</p>
+    <div class="modal-buttons">
+      <button class="btn btn-accent" onclick="resetGame()" id="playAgainBtn" data-en="Play Again" data-ar="العب مرة أخرى">Play Again</button>
+      <button class="btn btn-secondary" onclick="showNewGame()" id="newGameModalBtn" data-en="New Game" data-ar="لعبة جديدة">New Game</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="newGameModal">
+  <div class="modal">
+    <h2 id="newGameTitle">New Game?</h2>
+    <p id="newGameMsg">Are you sure you want to start a new game? Current progress will be lost.</p>
+    <div class="modal-buttons">
+      <button class="btn btn-primary" onclick="resetGame()" id="confirmNewGame" data-en="Yes, New Game" data-ar="نعم، لعبة جديدة">Yes, New Game</button>
+      <button class="btn btn-secondary" onclick="closeModal('newGameModal')" id="cancelNewGame" data-en="Cancel" data-ar="إلغاء">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="resumeModal">
+  <div class="modal">
+    <h2 id="resumeTitle">Welcome Back!</h2>
+    <p id="resumeMsg">You have a saved game. Would you like to continue?</p>
+    <div class="modal-buttons">
+      <button class="btn btn-accent" onclick="loadSavedGame()" id="continueBtn" data-en="Continue" data-ar="متابعة">Continue</button>
+      <button class="btn btn-secondary" onclick="clearSaveAndStart()" id="newGameBtn2" data-en="New Game" data-ar="لعبة جديدة">New Game</button>
+    </div>
+  </div>
+</div>
+
+<div class="confetti-container" id="confettiContainer"></div>
+
+<script src="script.js"></script>
+</html>
+</body>
+</html>
